@@ -1,0 +1,44 @@
+{% extends 'dummy.html' %}
+
+{% block title %}
+    <title>User Weather History</title>
+{% endblock %}
+
+{% block body_block %}
+<h1>History of User</h1>
+
+{% if LWO %}
+    <table border="1" cellpadding="5" cellspacing="0">
+        <tr>
+            <th>Username</th>
+            <th>City</th>
+            <th>Temperature (°C)</th>
+            <th>Humidity (%)</th>
+            <th>Feels Like (°C)</th>
+            <th>Wind Speed (m/s)</th>
+            <th>Timestamp</th>
+            <th>Icon</th>
+        </tr>
+
+        {% for obj in LWO %}
+        <tr>
+            <td>{{ obj.username }}</td>
+            <td>{{ obj.city }}</td>
+            <td>{{ obj.temperature }}</td>
+            <td>{{ obj.humidity }}</td>
+            <td>{{ obj.weather }}</td>
+            <td>{{ obj.speed }}</td>
+            <td>{{ obj.timestamp|date:"d M Y H:i" }}</td>
+            <td>
+                {% if obj.icon %}
+                    <img src="http://openweathermap.org/img/wn/{{ obj.icon }}@2x.png" alt="icon">
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+{% else %}
+    <p>No history found for this user.</p>
+{% endif %}
+
+{% endblock %}
